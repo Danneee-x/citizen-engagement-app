@@ -233,15 +233,16 @@ export class ProfileService {
       if (citizenUserId && citizenUserId > 0) queryParams.append('citizen_user_id', citizenUserId.toString());
       if (email && email.trim()) queryParams.append('email', email.trim());
 
-      const endpoints = [
+      const endpoints = Array.from(new Set([
         `${API_BASE_URL}/verification-status.php?${queryParams.toString()}`,
         `${API_BASE_URL}/verification-status?${queryParams.toString()}`,
+        `https://api-citizen.civentral.tech/api/citizen/verification-status.php?${queryParams.toString()}`,
         `http://localhost/citizen-information-and-engagement-final-try/api/citizen/verification-status.php?${queryParams.toString()}`,
         `http://localhost/civentral-citizen-information-and-engagement/api/citizen/verification-status.php?${queryParams.toString()}`,
         `http://127.0.0.1/citizen-information-and-engagement-final-try/api/citizen/verification-status.php?${queryParams.toString()}`,
         `http://192.168.1.5/citizen-backend/api/citizen/verification-status.php?${queryParams.toString()}`,
         `http://localhost/citizen-backend/api/citizen/verification-status.php?${queryParams.toString()}`,
-      ];
+      ]));
 
       for (const ep of endpoints) {
         try {
@@ -267,7 +268,7 @@ export class ProfileService {
         return {
           status: 'success',
           is_verified: Boolean(localUser.registry_completed),
-          verification_status: localUser.registry_completed ? 'Approved' : 'Pending',
+          verification_status: localUser.registry_completed ? 'Approved' : 'Not_Submitted',
           data: localUser,
         };
       }
