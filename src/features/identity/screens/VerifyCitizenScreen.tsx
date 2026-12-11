@@ -2381,29 +2381,6 @@ export function VerifyCitizenScreen() {
                         <IconSymbol name="chevron.left" size={18} color={isDarkMode ? '#FFFFFF' : '#0F172A'} />
                       </TouchableOpacity>
 
-                      {/* Month Dropdown Button */}
-                      <TouchableOpacity
-                        style={[
-                          styles.calendarDropdownBtn,
-                          isCalMonthDropdownOpen && styles.calendarDropdownBtnActive,
-                          isDarkMode && { backgroundColor: isCalMonthDropdownOpen ? '#0369A1' : '#152238', borderColor: dmBorder },
-                        ]}
-                        onPress={() => {
-                          setIsCalMonthDropdownOpen((prev) => !prev);
-                          setIsCalYearDropdownOpen(false);
-                        }}
-                        activeOpacity={0.8}
-                      >
-                        <Text style={[styles.calendarDropdownBtnText, { color: dmText }]}>
-                          {MONTH_NAMES[calMonth]}
-                        </Text>
-                        <IconSymbol
-                          name={isCalMonthDropdownOpen ? 'chevron.up' : 'chevron.down'}
-                          size={16}
-                          color={isDarkMode ? '#94A3B8' : '#64748B'}
-                        />
-                      </TouchableOpacity>
-
                       {/* Year Dropdown Button */}
                       <TouchableOpacity
                         style={[
@@ -2422,6 +2399,29 @@ export function VerifyCitizenScreen() {
                         </Text>
                         <IconSymbol
                           name={isCalYearDropdownOpen ? 'chevron.up' : 'chevron.down'}
+                          size={16}
+                          color={isDarkMode ? '#94A3B8' : '#64748B'}
+                        />
+                      </TouchableOpacity>
+
+                      {/* Month Dropdown Button */}
+                      <TouchableOpacity
+                        style={[
+                          styles.calendarDropdownBtn,
+                          isCalMonthDropdownOpen && styles.calendarDropdownBtnActive,
+                          isDarkMode && { backgroundColor: isCalMonthDropdownOpen ? '#0369A1' : '#152238', borderColor: dmBorder },
+                        ]}
+                        onPress={() => {
+                          setIsCalMonthDropdownOpen((prev) => !prev);
+                          setIsCalYearDropdownOpen(false);
+                        }}
+                        activeOpacity={0.8}
+                      >
+                        <Text style={[styles.calendarDropdownBtnText, { color: dmText }]}>
+                          {MONTH_NAMES[calMonth]}
+                        </Text>
+                        <IconSymbol
+                          name={isCalMonthDropdownOpen ? 'chevron.up' : 'chevron.down'}
                           size={16}
                           color={isDarkMode ? '#94A3B8' : '#64748B'}
                         />
