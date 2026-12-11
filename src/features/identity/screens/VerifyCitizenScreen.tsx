@@ -1412,7 +1412,16 @@ export function VerifyCitizenScreen() {
   };
 
   const handleSubmitVerification = async () => {
+    if (isSubmitting) return;
     setErrorMessage(null);
+    if (appStatus === 'Pending' || appStatus === 'Under_Review' || appStatus === 'Approved') {
+      setErrorMessage(
+        appStatus === 'Approved'
+          ? 'Your citizen account is already verified and registered.'
+          : 'You already have an active verification application under review.'
+      );
+      return;
+    }
     if (AuthService.isGuestMode() || (!currentUser.email && !currentUser.citizen_user_id)) {
       setErrorMessage('You must be signed in to submit citizen verification.');
       Alert.alert(
