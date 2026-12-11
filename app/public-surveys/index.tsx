@@ -311,8 +311,10 @@ export default function PublicSurveysScreen() {
             if (activeSurvey) {
               setActiveSurvey(null);
               setSurveySubmittedData(null);
-            } else {
+            } else if (router.canGoBack()) {
               router.back();
+            } else {
+              router.replace('/(tabs)/profile' as any);
             }
           }}
           activeOpacity={0.7}
@@ -323,7 +325,7 @@ export default function PublicSurveysScreen() {
             color={isDarkMode ? '#38BDF8' : '#2563EB'}
           />
           <Text style={[styles.backText, isDarkMode && { color: '#38BDF8' }]}>
-            {activeSurvey ? 'Back to Surveys List' : 'Back to Services Directory'}
+            {activeSurvey ? 'Back to Surveys List' : 'Back to Profile'}
           </Text>
         </TouchableOpacity>
 

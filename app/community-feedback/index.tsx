@@ -263,7 +263,13 @@ export default function CommunityFeedbackScreen() {
         {/* BACK BUTTON */}
         <TouchableOpacity
           style={styles.backButton}
-          onPress={() => router.back()}
+          onPress={() => {
+            if (router.canGoBack()) {
+              router.back();
+            } else {
+              router.replace('/(tabs)/profile' as any);
+            }
+          }}
           activeOpacity={0.7}
         >
           <IconSymbol
@@ -272,7 +278,7 @@ export default function CommunityFeedbackScreen() {
             color={isDarkMode ? '#38BDF8' : '#2563EB'}
           />
           <Text style={[styles.backText, isDarkMode && { color: '#38BDF8' }]}>
-            Back to Services Directory
+            Back to Profile
           </Text>
         </TouchableOpacity>
 
@@ -558,10 +564,10 @@ export default function CommunityFeedbackScreen() {
 
               <TouchableOpacity
                 style={styles.doneBtn}
-                onPress={() => router.replace('/(tabs)/services' as any)}
+                onPress={() => router.replace('/(tabs)/profile' as any)}
                 activeOpacity={0.88}
               >
-                <Text style={styles.doneBtnText}>Back to Services Directory</Text>
+                <Text style={styles.doneBtnText}>Back to Profile</Text>
               </TouchableOpacity>
             </View>
           </View>
