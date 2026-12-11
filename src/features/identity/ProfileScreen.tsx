@@ -30,24 +30,16 @@ const PROFILE_ENGAGEMENT_SERVICES = [
     id: "SVC-SURVEYS",
     title: "Public Surveys & Consultations",
     description:
-      "Participate in active municipal surveys, civic policy consultations, and public opinion polls.",
+      "Participate in active municipal surveys, civic consultations & polls",
     iconName: "bubble.left.and.bubble.right.fill",
-    iconBg: "#EDE9FE",
-    iconColor: "#7C3AED",
-    badgeLabel: "VOICE & POLLS",
-    badgeVariant: "info" as const,
     route: "/public-surveys",
   },
   {
     id: "SVC-FEEDBACK",
     title: "Community Feedback & Rating",
     description:
-      "Rate recent municipal service transactions, staff experience & share suggestions for Caloocan City offices.",
+      "Rate city service transactions & share suggestions with offices",
     iconName: "star.bubble.fill",
-    iconBg: "#FEF3C7",
-    iconColor: "#D97706",
-    badgeLabel: "RATE SERVICE",
-    badgeVariant: "warning" as const,
     route: "/community-feedback",
   },
 ];
@@ -963,115 +955,141 @@ export function ProfileScreen() {
               </View>
             </View>
 
-            {/* Public Surveys & Community Feedback Cards */}
-            {PROFILE_ENGAGEMENT_SERVICES.map((service) => (
-              <TouchableOpacity
-                key={service.id}
-                style={[
-                  styles.engagementCard,
-                  isDarkMode && {
-                    backgroundColor: "#1C2541",
-                    borderColor: "#3A506B",
-                  },
-                  isGuestMode && styles.engagementCardLocked,
-                ]}
-                onPress={() => {
-                  if (isGuestMode) {
-                    Alert.alert(
-                      "Sign In Required",
-                      "Please sign in or register an account to access this civic service.",
-                    );
-                    return;
-                  }
-                  router.push(service.route as any);
-                }}
-                activeOpacity={0.85}
-              >
-                <View style={styles.engagementHeaderRow}>
-                  <View
+            {/* Civic Engagement Section (Matches Profile Overview UI) */}
+            <View
+              style={[
+                styles.card,
+                isDarkMode && {
+                  backgroundColor: "#1C2541",
+                  borderColor: "#3A506B",
+                },
+              ]}
+            >
+              <View style={styles.cardHeaderRow}>
+                <View style={styles.cardHeaderLeft}>
+                  <IconSymbol
+                    name="bubble.left.and.bubble.right.fill"
+                    size={20}
+                    color={isDarkMode ? "#38BDF8" : "#176B87"}
+                  />
+                  <Text
                     style={[
-                      styles.engagementIconCircle,
-                      {
-                        backgroundColor: isDarkMode
-                          ? "#0F2942"
-                          : service.iconBg,
-                      },
+                      styles.cardTitle,
+                      isDarkMode && { color: "#F8FAFC" },
                     ]}
                   >
-                    <IconSymbol
-                      name={service.iconName as any}
-                      size={22}
-                      color={isDarkMode ? "#38BDF8" : service.iconColor}
-                    />
-                  </View>
-                  <View style={styles.engagementBadgeRow}>
-                    <Badge
-                      label={service.badgeLabel}
-                      variant={service.badgeVariant}
-                    />
-                    {isGuestMode && (
-                      <View
-                        style={[
-                          styles.engagementLockBadge,
-                          isDarkMode && { backgroundColor: "#0F172A" },
-                        ]}
-                      >
-                        <IconSymbol
-                          name="lock.fill"
-                          size={11}
-                          color="#94A3B8"
-                        />
-                      </View>
-                    )}
-                  </View>
+                    Civic Participation
+                  </Text>
                 </View>
-
-                <Text
-                  style={[
-                    styles.engagementTitle,
-                    isDarkMode && { color: "#F8FAFC" },
-                  ]}
-                >
-                  {service.title}
-                </Text>
-                <Text
-                  style={[
-                    styles.engagementSub,
-                    isDarkMode && { color: "#CBD5E1" },
-                  ]}
-                >
-                  {service.description}
-                </Text>
-
                 <View
                   style={[
-                    styles.engagementFooterRow,
-                    isDarkMode && { borderColor: "#3A506B" },
+                    styles.editIconBadge,
+                    isDarkMode && {
+                      backgroundColor: "#0F2942",
+                      borderColor: "#1E3A5F",
+                    },
                   ]}
                 >
                   <Text
                     style={[
-                      styles.engagementLaunchText,
+                      styles.editText,
+                      { marginLeft: 0 },
                       isDarkMode && { color: "#38BDF8" },
-                      isGuestMode && styles.engagementLaunchTextLocked,
                     ]}
                   >
-                    {isGuestMode ? "Login Required" : "Open E-Service"}
+                    Citizen Voice
                   </Text>
-                  <IconSymbol
-                    name="chevron.right"
-                    size={14}
-                    color={
-                      isGuestMode
-                        ? "#94A3B8"
-                        : isDarkMode
-                          ? "#38BDF8"
-                          : "#176B87"
-                    }
-                  />
                 </View>
-              </TouchableOpacity>
-            ))}
+              </View>
+
+              <View style={styles.engagementList}>
+                {PROFILE_ENGAGEMENT_SERVICES.map((service, index) => (
+                  <React.Fragment key={service.id}>
+                    {index > 0 && (
+                      <View
+                        style={[
+                          styles.infoDivider,
+                          isDarkMode && { backgroundColor: "#3A506B" },
+                        ]}
+                      />
+                    )}
+                    <TouchableOpacity
+                      style={[
+                        styles.engagementRow,
+                        isGuestMode && styles.engagementRowLocked,
+                      ]}
+                      onPress={() => {
+                        if (isGuestMode) {
+                          Alert.alert(
+                            "Sign In Required",
+                            "Please sign in or register an account to access this civic service.",
+                          );
+                          return;
+                        }
+                        router.push(service.route as any);
+                      }}
+                      activeOpacity={0.75}
+                    >
+                      <View
+                        style={[
+                          styles.engagementIconBox,
+                          isDarkMode && {
+                            backgroundColor: "#0F2942",
+                            borderColor: "#1E3A5F",
+                          },
+                        ]}
+                      >
+                        <IconSymbol
+                          name={service.iconName as any}
+                          size={18}
+                          color={isDarkMode ? "#38BDF8" : "#176B87"}
+                        />
+                      </View>
+
+                      <View style={styles.engagementTextStack}>
+                        <Text
+                          style={[
+                            styles.engagementRowTitle,
+                            isDarkMode && { color: "#F8FAFC" },
+                          ]}
+                        >
+                          {service.title}
+                        </Text>
+                        <Text
+                          style={[
+                            styles.engagementRowSub,
+                            isDarkMode && { color: "#94A3B8" },
+                          ]}
+                        >
+                          {service.description}
+                        </Text>
+                      </View>
+
+                      <View style={styles.engagementActionEnd}>
+                        {isGuestMode && (
+                          <IconSymbol
+                            name="lock.fill"
+                            size={13}
+                            color="#94A3B8"
+                          />
+                        )}
+                        <IconSymbol
+                          name="chevron.right"
+                          size={16}
+                          color={
+                            isGuestMode
+                              ? "#94A3B8"
+                              : isDarkMode
+                                ? "#64748B"
+                                : "#94A3B8"
+                          }
+                        />
+                      </View>
+                    </TouchableOpacity>
+                  </React.Fragment>
+                ))}
+              </View>
+            </View>
           </View>
         )}
 

@@ -922,74 +922,45 @@ export const styles = StyleSheet.create({
     marginTop: 4,
     textAlign: "center",
   },
-  engagementCard: {
-    backgroundColor: "#FFFFFF",
-    borderRadius: 18,
-    padding: 16,
-    borderWidth: 1,
-    borderColor: "#E2E8F0",
-    shadowColor: "#0F172A",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.04,
-    shadowRadius: 6,
-    elevation: 2,
+  engagementList: {
+    gap: 4,
   },
-  engagementCardLocked: {
-    opacity: 0.72,
-  },
-  engagementHeaderRow: {
+  engagementRow: {
     flexDirection: "row",
-    justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: 10,
+    paddingVertical: 8,
+    gap: 12,
   },
-  engagementIconCircle: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
+  engagementRowLocked: {
+    opacity: 0.7,
+  },
+  engagementIconBox: {
+    width: 40,
+    height: 40,
+    borderRadius: 12,
+    backgroundColor: "#F0F9FF",
+    borderWidth: 1,
+    borderColor: "#BAE6FD",
     alignItems: "center",
     justifyContent: "center",
   },
-  engagementBadgeRow: {
+  engagementTextStack: {
+    flex: 1,
+  },
+  engagementRowTitle: {
+    fontSize: 13,
+    fontWeight: "700",
+    color: "#0F172A",
+  },
+  engagementRowSub: {
+    fontSize: 11,
+    color: "#64748B",
+    marginTop: 2,
+    lineHeight: 15,
+  },
+  engagementActionEnd: {
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
-  },
-  engagementLockBadge: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    backgroundColor: "#F1F5F9",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  engagementTitle: {
-    fontSize: 16,
-    fontWeight: "800",
-    color: "#0F172A",
-    marginBottom: 4,
-  },
-  engagementSub: {
-    fontSize: 12,
-    color: "#475569",
-    lineHeight: 17,
-    marginBottom: 12,
-  },
-  engagementFooterRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "flex-end",
-    borderTopWidth: 1,
-    borderColor: "#F1F5F9",
-    paddingTop: 10,
-    gap: 4,
-  },
-  engagementLaunchText: {
-    fontSize: 12,
-    fontWeight: "800",
-    color: "#176B87",
-  },
-  engagementLaunchTextLocked: {
-    color: "#94A3B8",
   },
 });
