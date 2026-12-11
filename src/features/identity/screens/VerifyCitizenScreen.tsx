@@ -357,6 +357,10 @@ export function VerifyCitizenScreen() {
   const [isPhotoPickerVisible, setIsPhotoPickerVisible] = useState(false);
   const [photoPickerTarget, setPhotoPickerTarget] = useState<'id' | 'selfie' | 'photo1x1' | 'signature'>('id');
 
+  // Data Privacy Policy & Citizen Consent State
+  const [privacyConsentAccepted, setPrivacyConsentAccepted] = useState(false);
+  const [isPrivacyModalVisible, setIsPrivacyModalVisible] = useState(false);
+
   // Approved Card display fallbacks & helpers
   const [photoError, setPhotoError] = useState(false);
   const [signatureError, setSignatureError] = useState(false);
@@ -1431,6 +1435,10 @@ export function VerifyCitizenScreen() {
     }
     if (!photo1x1Uri) {
       setErrorMessage('Please upload or capture your official 1x1 applicant photo.');
+      return;
+    }
+    if (!privacyConsentAccepted) {
+      setErrorMessage('Please read and accept the Data Privacy Policy & Consent before submitting.');
       return;
     }
 
@@ -3315,6 +3323,61 @@ export function VerifyCitizenScreen() {
                 )}
               </View>
 
+              {/* Data Privacy Consent Gate (RA 10173) */}
+              <View
+                style={[
+                  styles.privacyConsentBox,
+                  isDarkMode && { backgroundColor: '#152238', borderColor: '#1E3A5F' },
+                ]}
+              >
+                <TouchableOpacity
+                  style={styles.privacyConsentRow}
+                  onPress={() => {
+                    setPrivacyConsentAccepted((prev) => !prev);
+                    setErrorMessage(null);
+                  }}
+                  activeOpacity={0.8}
+                >
+                  <View
+                    style={[
+                      styles.privacyCheckbox,
+                      isDarkMode && { backgroundColor: '#0F172A', borderColor: '#38BDF8' },
+                      privacyConsentAccepted && [
+                        styles.privacyCheckboxChecked,
+                        isDarkMode && { backgroundColor: '#0284C7', borderColor: '#38BDF8' },
+                      ],
+                    ]}
+                  >
+                    {privacyConsentAccepted && (
+                      <IconSymbol name="checkmark" size={14} color="#FFFFFF" />
+                    )}
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <Text style={[styles.privacyConsentTitle, { color: dmText }]}>
+                      Data Privacy Policy & Citizen Consent
+                    </Text>
+                    <Text style={[styles.privacyConsentText, isDarkMode && { color: '#CBD5E1' }]}>
+                      I agree to the Civentral Data Privacy Policy (RA 10173) and authorize the Caloocan City Civil & Barangay Registry to collect, verify, and store my submitted personal details, ID, and photos.
+                    </Text>
+                  </View>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={styles.privacyLinkBtn}
+                  onPress={() => setIsPrivacyModalVisible(true)}
+                  activeOpacity={0.75}
+                >
+                  <IconSymbol
+                    name="shield.fill"
+                    size={13}
+                    color={isDarkMode ? '#38BDF8' : '#0284C7'}
+                  />
+                  <Text style={[styles.privacyLinkText, isDarkMode && { color: '#38BDF8' }]}>
+                    Read Full Data Privacy Policy
+                  </Text>
+                </TouchableOpacity>
+              </View>
+
               <View style={styles.buttonRow}>
                 <TouchableOpacity
                   style={[styles.secondaryButton, isDarkMode && { backgroundColor: '#152238', borderColor: dmBorder }]}
@@ -3325,7 +3388,7 @@ export function VerifyCitizenScreen() {
                 </TouchableOpacity>
 
                 <TouchableOpacity
-                  style={[styles.primaryButton, isSubmitting && styles.buttonDisabled]}
+                  style={[styles.primaryButton, (isSubmitting || !privacyConsentAccepted) && styles.buttonDisabled]}
                   onPress={handleSubmitVerification}
                   disabled={isSubmitting}
                   activeOpacity={0.85}
@@ -3603,6 +3666,97 @@ export function VerifyCitizenScreen() {
             >
               <Text style={[styles.pickerCancelText, isDarkMode && { color: '#CBD5E1' }]}>Cancel</Text>
             </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
+
+      {/* Data Privacy Policy & Consent Modal */}
+      <Modal
+        visible={isPrivacyModalVisible}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setIsPrivacyModalVisible(false)}
+      >
+        <View style={styles.signatureModalOverlay}>
+          <View
+            style={[
+              styles.privacyModalCard,
+              isDarkMode && { backgroundColor: '#1C2541', borderWidth: 1, borderColor: '#3A506B' },
+            ]}
+          >
+            <View style={styles.pickerModalHeader}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flex: 1 }}>
+                <IconSymbol
+                  name="shield.fill"
+                  size={20}
+                  color={isDarkMode ? '#38BDF8' : '#0284C7'}
+                />
+                <Text style={[styles.pickerModalTitle, { color: dmText, fontSize: 16 }]}>
+                  Data Privacy Policy & Consent
+                </Text>
+              </View>
+              <TouchableOpacity
+                onPress={() => setIsPrivacyModalVisible(false)}
+                activeOpacity={0.7}
+              >
+                <IconSymbol name="xmark" size={20} color={isDarkMode ? '#CBD5E1' : '#64748B'} />
+              </TouchableOpacity>
+            </View>
+
+            <ScrollView style={styles.privacyModalScroll} showsVerticalScrollIndicator>
+              <Text style={[styles.privacySectionBody, isDarkMode && { color: '#CBD5E1' }]}>
+                In compliance with the Philippine Data Privacy Act of 2012 (Republic Act No. 10173), the City Government of Caloocan (Civentral) is committed to protecting your personal and sensitive personal information.
+              </Text>
+
+              <Text style={[styles.privacySectionHeading, { color: dmText }]}>
+                1. Information Collected
+              </Text>
+              <Text style={[styles.privacySectionBody, isDarkMode && { color: '#CBD5E1' }]}>
+                We collect your legal name, birth details, civil status, employment and educational background, Caloocan residential address, valid government ID details, ID front photo, selfie liveness image, and 1x1 applicant photo.
+              </Text>
+
+              <Text style={[styles.privacySectionHeading, { color: dmText }]}>
+                2. Purpose of Processing
+              </Text>
+              <Text style={[styles.privacySectionBody, isDarkMode && { color: '#CBD5E1' }]}>
+                Your information is used solely to verify your Caloocan City residency and identity, prevent duplicate or fraudulent registrations, issue your Digital Citizen Resident Card and QR verification pass, and enable municipal e-services.
+              </Text>
+
+              <Text style={[styles.privacySectionHeading, { color: dmText }]}>
+                3. Storage, Access & Security
+              </Text>
+              <Text style={[styles.privacySectionBody, isDarkMode && { color: '#CBD5E1' }]}>
+                Submitted records and credential photos are securely transmitted and restricted to authorized City Civil Registry and Barangay Registry personnel. Information will not be sold or shared with unauthorized third parties.
+              </Text>
+
+              <Text style={[styles.privacySectionHeading, { color: dmText }]}>
+                4. Your Data Privacy Rights
+              </Text>
+              <Text style={[styles.privacySectionBody, isDarkMode && { color: '#CBD5E1' }]}>
+                You have the right to be informed, access your registration record, request corrections for inaccurate details, or request record archiving through the Caloocan City Civil Registry Help Desk.
+              </Text>
+            </ScrollView>
+
+            <View style={styles.signatureModalActions}>
+              <TouchableOpacity
+                style={[styles.secondaryButton, isDarkMode && { backgroundColor: '#152238', borderColor: dmBorder }]}
+                onPress={() => setIsPrivacyModalVisible(false)}
+                activeOpacity={0.85}
+              >
+                <Text style={[styles.secondaryButtonText, isDarkMode && { color: '#CBD5E1' }]}>Close</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.primaryButton}
+                onPress={() => {
+                  setPrivacyConsentAccepted(true);
+                  setErrorMessage(null);
+                  setIsPrivacyModalVisible(false);
+                }}
+                activeOpacity={0.85}
+              >
+                <Text style={styles.primaryButtonText}>I Agree & Accept</Text>
+              </TouchableOpacity>
+            </View>
           </View>
         </View>
       </Modal>
