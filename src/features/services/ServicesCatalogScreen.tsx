@@ -96,32 +96,6 @@ const SERVICES_CATALOG: ServiceCatalogItem[] = [
     badgeVariant: 'info',
     route: '/certificate-requests',
   },
-  // PUBLIC SURVEYS & CONSULTATIONS
-  {
-    id: 'SVC-SURVEYS',
-    title: 'Public Surveys & Consultations',
-    category: 'SOCIAL',
-    description: 'Participate in active municipal surveys, civic policy consultations, and public opinion polls.',
-    iconName: 'bubble.left.and.bubble.right.fill',
-    iconBg: '#EDE9FE',
-    iconColor: '#7C3AED',
-    badgeLabel: 'VOICE & POLLS',
-    badgeVariant: 'info',
-    route: '/public-surveys',
-  },
-  // COMMUNITY FEEDBACK
-  {
-    id: 'SVC-FEEDBACK',
-    title: 'Community Feedback & Rating',
-    category: 'SOCIAL',
-    description: 'Rate recent municipal service transactions, staff experience & share suggestions for Caloocan City offices.',
-    iconName: 'star.bubble.fill',
-    iconBg: '#FEF3C7',
-    iconColor: '#D97706',
-    badgeLabel: 'RATE SERVICE',
-    badgeVariant: 'warning',
-    route: '/community-feedback',
-  },
 
   // 1. DISASTER & EMERGENCY SERVICES
   {
@@ -440,14 +414,6 @@ export function ServicesCatalogScreen() {
         )) ||
       (item.id === 'SVC-CERTIFICATES' &&
         ['certificate', 'clearance', 'residency', 'indigency', 'barangay certificate', 'document', 'cedula'].some((k) =>
-          k.includes(query) || query.includes(k)
-        )) ||
-      (item.id === 'SVC-SURVEYS' &&
-        ['survey', 'consultation', 'poll', 'feedback', 'voice', 'opinion', 'ordinance', 'vote'].some((k) =>
-          k.includes(query) || query.includes(k)
-        )) ||
-      (item.id === 'SVC-FEEDBACK' &&
-        ['feedback', 'rating', 'rate', 'review', 'satisfaction', 'stars', 'evaluation', 'comment'].some((k) =>
           k.includes(query) || query.includes(k)
         ));
 

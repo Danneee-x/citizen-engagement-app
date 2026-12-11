@@ -25,6 +25,33 @@ import {
 } from "react-native";
 import { styles } from "./styles/ProfileScreen.styles";
 
+const PROFILE_ENGAGEMENT_SERVICES = [
+  {
+    id: "SVC-SURVEYS",
+    title: "Public Surveys & Consultations",
+    description:
+      "Participate in active municipal surveys, civic policy consultations, and public opinion polls.",
+    iconName: "bubble.left.and.bubble.right.fill",
+    iconBg: "#EDE9FE",
+    iconColor: "#7C3AED",
+    badgeLabel: "VOICE & POLLS",
+    badgeVariant: "info" as const,
+    route: "/public-surveys",
+  },
+  {
+    id: "SVC-FEEDBACK",
+    title: "Community Feedback & Rating",
+    description:
+      "Rate recent municipal service transactions, staff experience & share suggestions for Caloocan City offices.",
+    iconName: "star.bubble.fill",
+    iconBg: "#FEF3C7",
+    iconColor: "#D97706",
+    badgeLabel: "RATE SERVICE",
+    badgeVariant: "warning" as const,
+    route: "/community-feedback",
+  },
+];
+
 function SkeletonItem({
   width,
   height,
@@ -935,6 +962,116 @@ export function ProfileScreen() {
                 </TouchableOpacity>
               </View>
             </View>
+
+            {/* Public Surveys & Community Feedback Cards */}
+            {PROFILE_ENGAGEMENT_SERVICES.map((service) => (
+              <TouchableOpacity
+                key={service.id}
+                style={[
+                  styles.engagementCard,
+                  isDarkMode && {
+                    backgroundColor: "#1C2541",
+                    borderColor: "#3A506B",
+                  },
+                  isGuestMode && styles.engagementCardLocked,
+                ]}
+                onPress={() => {
+                  if (isGuestMode) {
+                    Alert.alert(
+                      "Sign In Required",
+                      "Please sign in or register an account to access this civic service.",
+                    );
+                    return;
+                  }
+                  router.push(service.route as any);
+                }}
+                activeOpacity={0.85}
+              >
+                <View style={styles.engagementHeaderRow}>
+                  <View
+                    style={[
+                      styles.engagementIconCircle,
+                      {
+                        backgroundColor: isDarkMode
+                          ? "#0F2942"
+                          : service.iconBg,
+                      },
+                    ]}
+                  >
+                    <IconSymbol
+                      name={service.iconName as any}
+                      size={22}
+                      color={isDarkMode ? "#38BDF8" : service.iconColor}
+                    />
+                  </View>
+                  <View style={styles.engagementBadgeRow}>
+                    <Badge
+                      label={service.badgeLabel}
+                      variant={service.badgeVariant}
+                    />
+                    {isGuestMode && (
+                      <View
+                        style={[
+                          styles.engagementLockBadge,
+                          isDarkMode && { backgroundColor: "#0F172A" },
+                        ]}
+                      >
+                        <IconSymbol
+                          name="lock.fill"
+                          size={11}
+                          color="#94A3B8"
+                        />
+                      </View>
+                    )}
+                  </View>
+                </View>
+
+                <Text
+                  style={[
+                    styles.engagementTitle,
+                    isDarkMode && { color: "#F8FAFC" },
+                  ]}
+                >
+                  {service.title}
+                </Text>
+                <Text
+                  style={[
+                    styles.engagementSub,
+                    isDarkMode && { color: "#CBD5E1" },
+                  ]}
+                >
+                  {service.description}
+                </Text>
+
+                <View
+                  style={[
+                    styles.engagementFooterRow,
+                    isDarkMode && { borderColor: "#3A506B" },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      styles.engagementLaunchText,
+                      isDarkMode && { color: "#38BDF8" },
+                      isGuestMode && styles.engagementLaunchTextLocked,
+                    ]}
+                  >
+                    {isGuestMode ? "Login Required" : "Open E-Service"}
+                  </Text>
+                  <IconSymbol
+                    name="chevron.right"
+                    size={14}
+                    color={
+                      isGuestMode
+                        ? "#94A3B8"
+                        : isDarkMode
+                          ? "#38BDF8"
+                          : "#176B87"
+                    }
+                  />
+                </View>
+              </TouchableOpacity>
+            ))}
           </View>
         )}
 
